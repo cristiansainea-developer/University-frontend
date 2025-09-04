@@ -1,9 +1,11 @@
 import { Routes } from '@angular/router';
 import { Enrollment } from './features/enrollment/enrollment';
 import { Subjects } from './features/subjects/subjects';
+import { HomePage } from './features/home/home/home.js';
 
 export const routes: Routes = [
-  { path: '', component: Enrollment },
+  { path: '', component: HomePage },
   { path: 'enroll', component: Enrollment },
-  { path: 'subjects', component: Subjects }
+  { path: 'students', component: Subjects }
+ 
 ];

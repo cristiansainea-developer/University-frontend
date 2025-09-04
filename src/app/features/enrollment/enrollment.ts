@@ -37,7 +37,7 @@ export class Enrollment {
 
   enroll() {
     if (this.form.valid) {
-      this.enrollmentService.enrollStudent(this.form.value).subscribe(() => {
+      this.enrollmentService.enrollStudent(this.form.value.studentId,this.form.value.subjectIds).subscribe(() => {
         alert('Estudiante inscrito con éxito ');
         this.form.reset();
       });

@@ -34,6 +34,7 @@ export class Subjects implements OnInit {
     this.subjectService.getAll().subscribe({
       next: (data) => {
         this.subjects = data ?? [];
+        console.log(data)
       },
       error: (err) => {
         console.error(err);

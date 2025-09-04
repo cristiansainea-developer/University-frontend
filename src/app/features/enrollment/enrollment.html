@@ -1,34 +1,25 @@
-<!-- src/app/features/enroll/pages/enroll.page.html -->
-<section class="enroll-page">
-    <h2>Inscribir Estudiante</h2>
+
+
+  <div class="container">
+    <h1>📘 Inscripción de Estudiante</h1>
   
-    <form [formGroup]="form" (ngSubmit)="submit()">
-      <label>Nombre completo</label>
-      <input formControlName="fullName" />
-      <div class="field-error" *ngIf="form.controls.fullName.touched && form.controls.fullName.invalid">
-        Nombre requerido (mín 3 caracteres)
+    <form [formGroup]="form" (ngSubmit)="enroll()">
+      <div class="form-group">
+        <label for="studentId">ID del Estudiante</label>
+        <input id="studentId" type="text" formControlName="studentId" placeholder="Ingrese el ID del estudiante">
       </div>
   
-      <label>Email</label>
-      <input formControlName="email" type="email" />
-      <div class="field-error" *ngIf="form.controls.email.touched && form.controls.email.invalid">
-        Email inválido
+      <div class="form-group">
+        <label for="subjects">Materias</label>
+        <select id="subjects" formControlName="subjects" multiple>
+          <option *ngFor="let subject of subjects" [value]="subject.id">
+            {{ subject.name }}
+          </option>
+        </select>
       </div>
   
-      <label>Contraseña</label>
-      <input formControlName="password" type="password" />
-      <div class="field-error" *ngIf="form.controls.password.touched && form.controls.password.invalid">
-        Contraseña (mín 6 caracteres)
-      </div>
-  
-      <label>Número de matrícula (opcional)</label>
-      <input formControlName="enrollmentNumber" />
-  
-      <div class="actions">
-        <button type="submit" [disabled]="saving">Crear Estudiante</button>
-      </div>
-  
-      <div class="error" *ngIf="error">{{ error }}</div>
+      <button type="submit">Inscribir</button>
     </form>
-  </section>
+  </div>
+  
   

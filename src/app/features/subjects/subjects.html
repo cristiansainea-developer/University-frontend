@@ -1,4 +1,7 @@
 <!-- src/app/features/subjects/pages/subjects.page.html -->
+ <div class="container">
+
+
 <section class="subjects-page">
     <h2>Materias disponibles</h2>
   
@@ -6,10 +9,15 @@
     <div *ngIf="error" class="error">{{ error }}</div>
   
     <ul *ngIf="!loading && !error && subjects.length">
-      <li *ngFor="let s in subjects" class="subject-row">
+      <li *ngFor="let s of subjects" class="subject-row">
         <div class="info">
-          <div class="title">{{ s.name }} <span class="code">({{ s.code ?? '—' }})</span></div>
-          <div class="meta">Créditos: {{ s.credits ?? '—' }}</div>
+          <div class="title">
+            {{ s.name }}
+            <span class="code">({{ s.code ?? '—' }})</span>
+          </div>
+          <div class="meta">
+            Créditos: {{ s.credits ?? '—' }}
+          </div>
           <div *ngIf="s.professors?.length" class="professors">
             Profesores:
             <span *ngFor="let p of s.professors; let i = index">
@@ -17,12 +25,15 @@
             </span>
           </div>
         </div>
-  
+    
         <div class="actions">
-          <button (click)="onEnrollSingle(s.id)" [disabled]="enrolling">Inscribir</button>
+          <button (click)="onEnrollSingle(s.id)" [disabled]="enrolling">
+            Inscribir
+          </button>
         </div>
       </li>
     </ul>
+    
   
     <div *ngIf="!loading && !subjects.length" class="empty">No hay materias disponibles.</div>
   
@@ -31,4 +42,4 @@
       <button (click)="loadSubjects()" [disabled]="loading">Recargar</button>
     </div>
   </section>
-  
+</div>  
